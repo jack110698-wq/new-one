@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-BioX ConfEX | ConfEx Platform</title>
+
+  <!-- Meta -->
+  <meta name="description" content="AI-BioX ConfEX는 AI, Bio, Contents, Digital Wellness를 아우르는 글로벌 ConfEx입니다. K-BioX 공동 주최, 2025년 12월 11–13일 COEX." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://abcd-x.com/">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- 디자인 -->
+  <style>
+    :root{
+      --bg:#0d0f13; --panel:#12151b; --panel-2:#0f131a; --line:#1b2029;
+      --text:#e8ecf1; --muted:#a8b3c4;
+      --brand:#1E96E1; --brand-2:#cf007f;
+      --ok:#23d18b; --warn:#ffb020;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,system-ui,-apple-system,Segoe UI,Roboto,Noto Sans KR,sans-serif;letter-spacing:.1px}
+    a{color:var(--brand);text-decoration:none}
+    img{max-width:100%;height:auto}
+    .inner{max-width:1200px;margin:0 auto;padding:0 20px}
+
+    /* 헤더 */
+    #header{position:sticky;top:0;z-index:50;background:rgba(13,15,19,.6);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+    #header .inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+    #header h1 a{display:inline-flex;gap:10px;align-items:center;font-weight:900;color:#fff;font-family:"Exo 2",sans-serif;letter-spacing:.4px}
+    #header h1 a::before{content:"";width:28px;height:28px;border-radius:8px;background:radial-gradient(120% 120% at 20% 20%,#3cc8ff 0%,#1E96E1 45%,#1541a2 100%)}
+    #nav .depth-1{display:flex;gap:22px;align-items:center;margin:0;padding:0;list-style:none}
+    #nav .depth-1>li>a{color:var(--text);opacity:.92;font-size:14px}
+    .header-right{display:flex;align-items:center;gap:18px}
+    .header-util a{color:var(--muted);font-size:14px;margin-left:10px}
+    .mobile-menu,.lang{display:none}
+
+    /* 히어로 */
+    .hero-section{position:relative;isolation:isolate;background:
+      radial-gradient(1200px 600px at 10% 0%, rgba(30,150,225,.25) 0%, rgba(13,15,19,0) 60%),
+      radial-gradient(1000px 420px at 90% 10%, rgba(207,0,127,.18) 0%, rgba(13,15,19,0) 60%),
+      linear-gradient(180deg, rgba(21,26,34,.38) 0%, rgba(13,15,19,1) 70%)}
+    .hero-section .inner{min-height:70svh;display:grid;place-items:center;text-align:center;padding:80px 20px}
+    .hero-section h2{margin:0 0 8px;font-size:clamp(36px,5vw,68px);line-height:1.04;font-weight:900;font-family:"Exo 2",sans-serif;letter-spacing:.5px}
+    .hero-section .d-1{color:#fff}
+    .hero-section .h-2{color:var(--muted);font-size:18px;margin:6px 0}
+    .hero-section .d-2{display:block;font-family:"Exo 2",sans-serif;font-weight:800;font-size:clamp(24px,3vw,36px);letter-spacing:.04em;margin-top:6px;background:linear-gradient(90deg,#b9e6ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-cta{margin-top:18px;display:flex;gap:10px;justify-content:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid transparent;transition:.2s}
+    .btn-primary{background:var(--brand);color:#fff}
+    .btn-outline{border-color:var(--brand);color:var(--brand);background:transparent}
+    .btn-text{color:var(--text);opacity:.92}
+    .btn:active{transform:translateY(1px)}
+
+    /* 섹션 공통 */
+    .main-wrap section{padding:64px 0;border-top:1px solid var(--line)}
+    .section-header .section-title{font-family:"Exo 2",sans-serif;font-size:32px;margin:0 0 10px}
+    .section-summary,.sub-title,.p-1,.p-2{color:var(--muted)}
+    .section-content{margin-top:20px}
+
+    /* 소개 */
+    .abcd-intro .intro-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+    .intro-img{border-radius:16px;min-height:260px;background:
+      linear-gradient(180deg, rgba(30,150,225,.22), rgba(207,0,127,.18)),
+      linear-gradient(0deg, #0f131a, #0f131a);
+      border:1px solid var(--line)}
+
+    /* 테마 */
+    .theme-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+    .theme-list li{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:18px}
+    .theme-list dt{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .theme-list dt img{width:20px;height:20px;opacity:.9}
+    .theme-list .h-2{font-size:18px}
+    .theme-list dd{margin:0 0 4px;color:var(--muted);font-size:14px}
+
+    /* 프로그램 (그리드) */
+    .programs .section-content{margin-top:0}
+    .programs .swiper-contorls{display:none}
+    .programs .swiper,.programs .swiper-wrapper{display:block}
+    .programs .swiper-wrapper{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .programs .swiper-slide{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .programs .thumb{aspect-ratio:16/9;background:#0b1118}
+    .programs .text{padding:14px}
+    .programs .sub-title{color:#b9e6ff}
+    .programs .p-1{margin:6px 0 0}
+
+    /* 뉴스레터/컨택트 */
+    .contact-wrap .contact-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+    .contact-wrap li{background:var(--panel-2);border:1px solid var(--line);border-radius:16px}
+    .box-header{padding:18px 18px 0}
+    .box-content{padding:12px 18px 18px}
+    .newsletter-form{display:flex;gap:10px}
+    .newsletter-form input{flex:1;min-width:200px;background:#0b0e13;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text)}
+    .newsletter-form button{border:1px solid var(--brand);color:#fff;background:var(--brand);border-radius:10px;padding:10px 14px}
+
+    /* 푸터 */
+    #footer{background:#06080c;border-top:1px solid var(--line)}
+    #footer .footer-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+    #footer .img{display:grid;place-items:center;background:#0b1118;border:1px solid var(--line);border-radius:12px;min-height:86px;color:#b9e6ff;font-weight:700}
+    #footer .info-box{padding:10px}
+    #footer .sub-title{font-weight:700}
+    #footer a{color:#b9e6ff}
+    .copyright{color:var(--muted);margin-top:16px}
+
+    /* 반응형 */
+    @media (max-width: 900px){
+      .abcd-intro .intro-wrap{grid-template-columns:1fr}
+      #nav{display:none}
+      .mobile-menu{display:inline-flex}
+    }
+  </style>
+
+  <!-- 가벼운 페이드인 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealCSS = '.reveal{opacity:0;transform:translateY(14px);transition:.6s ease}.reveal.show{opacity:1;transform:none}';
+      const style = document.createElement('style'); style.textContent = revealCSS; document.head.appendChild(style);
+      const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), {threshold:.15});
+      document.querySelectorAll('.section-header,.theme-list li,.programs .swiper-slide,.contact-wrap li').forEach(el => {el.classList.add('reveal'); obs.observe(el);});
+    });
+  </script>
+</head>
+
+<body>
+  <div id="wrap">
+    <!-- header -->
+    <header id="header">
+      <div class="inner">
+        <h1><a href="#">AI-BioX ConfEX</a></h1>
+        <div class="header-right">
+          <nav id="nav" aria-label="Primary">
+            <ul class="depth-1">
+              <li><a href="#">ABOUT</a></li>
+              <li><a href="#">CONFERENCE</a></li>
+              <li><a href="#">EXHIBITION</a></li>
+              <li><a href="#">PROGRAM</a></li>
+              <li><a href="#">VISITOR</a></li>
+              <li><a href="#">EXHIBITOR</a></li>
+              <li><a href="#">MEDIA</a></li>
+            </ul>
+          </nav>
+          <div class="header-util">
+            <a href="#">Login</a>
+            <a href="#">Join</a>
+          </div>
+          <button type="button" class="mobile-menu" aria-label="menu">☰</button>
+        </div>
+      </div>
+    </header>
+    <!-- //header -->
+
+    <!-- content -->
+    <div id="content">
+      <!-- HERO -->
+      <section class="hero-section exo">
+        <div class="inner">
+          <div>
+            <h2>
+              <strong class="d-1">AI-BioX ConfEX</strong>
+              <span style="display:inline-block;vertical-align:middle;margin:0 6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:#b9e6ff">with K-BioX</span>
+            </h2>
+            <p class="h-2">AI · Bio · Contents · Digital Wellness</p>
+            <strong class="d-2">Global ConfEx Platform</strong>
+            <p class="h-2">12. 11 (Thu) – 13 (Sat), COEX</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#register">사전등록</a>
+              <a class="btn btn-outline" href="#timetable">Timetable</a>
+              <a class="btn btn-text" href="#about">About</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="main-wrap">
+        <!-- INTRO -->
+        <section class="abcd-intro">
+          <div class="inner">
+            <div class="intro-wrap">
+              <div class="intro-text">
+                <div class="section-header">
+                  <h3 class="h-1 section-title exo font-extra-bold">AI-BioX ConfEX <span class="h-2">with K-BioX</span></h3>
+                </div>
+                <div class="section-content sub-title">
+                  <p>‘AI-BioX ConfEX’는 2017년 첫 개최 이후 AI, BIO, Contents, Digital Wellness를 아우르며 라이프메타 산업의 발전과 함께 성장해온 글로벌 행사입니다.</p>
+                  <p>AI와 Bio를 중심으로 한 기술적 진보는 산업 전반에 새로운 흐름을 만들었고, ‘AI-BioX ConfEX’는 그 변화를 공유하고 확산시키는 교류의 장으로 자리했습니다.</p>
+                  <p>K-BioX와 공동 주최하는 이번 행사는 4차 산업혁명의 흐름 속에서 산업 간 융합과 최신 동향, 미래 전략을 논의하는 국제적 무대입니다.</p>
+                  <p>글로벌 기업과 기관, 학계 석학과 차세대 인재들이 한 자리에 모여 스마트테크가 나아갈 방향을 모색하고, 다음 단계의 비전과 담론을 제시합니다.</p>
+                  <p>‘AI-BioX ConfEX’에서 산업의 경계를 넘어서는 지식과 통찰을 가장 먼저 만나보세요.</p>
+                </div>
+              </div>
+              <div class="intro-img" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- THEME -->
+        <section class="theme">
+          <div class="inner">
+            <div class="section-header">
+              <h3 class="h-1 section-title exo font-extra-bold">Conference <br> Main Theme</h3>
+            </div>
+            <div class="section-content">
+              <ul class="theme-list">
+                <li>
+                  <dl>
+                    <dt><span style="width:20px;height:20px;background:#0b2332;border:1px solid #14384d;border-radius:6px"></span><strong class="h-2">AI</strong></dt>
+                    <dd class="sub-title">• Gen AI & LLM</dd>
+                    <dd class="sub-title">• AI Transformation</dd>
+                    <dd class="sub-title">• Data Governance in AI</dd>
+                    <dd class="sub-title">• Robotics – AI Convergence</dd>
+                    <dd class="sub-title">• Global Dynamics of AI</dd>
+                    <dd class="sub-title">• Industrial Applications of AI</dd>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <dt><span style="width:20px;height:20px;background:#0b2332;border:1px solid #14384d;border-radius:6px"></span><strong class="h-2">BIO</strong></dt>
+                    <dd class="sub-title">• AI Drug Discovery</dd>
+                    <dd class="sub-title">• Precision Genomics</dd>
+                    <dd class="sub-title">• AI in Bioinformatics</dd>
+                    <dd class="sub-title">• Global Bioeconomy</dd>
+                    <dd class="sub-title">• Biotech Entrepreneurship</dd>
+                    <dd class="sub-title">• Global Biomedical Collaboration</dd>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <dt><span style="width:20px;height:20px;background:#0b2332;border:1px solid #14384d;border-radius:6px"></span><strong class="h-2">CONTENTS</strong></dt>
+                    <dd class="sub-title">• Contents Industry Outlook</dd>
+                    <dd class="sub-title">• AI-Driven Creation</dd>
+                    <dd class="sub-title">• Platform & OTT Strategies</dd>
+                    <dd class="sub-title">• Metaverse / VR / AR</dd>
+                    <dd class="sub-title">• Policies for Content Platforms</dd>
+                    <dd class="sub-title">• Expansion of K-Contents</dd>
+                  </dl>
+                </li>
+                <li>
+                  <dl>
+                    <dt><span style="width:20px;height:20px;background:#0b2332;border:1px solid #14384d;border-radius:6px"></span><strong class="h-2">WELLNESS</strong></dt>
+                    <dd class="sub-title">• Digital Mental Healthcare</dd>
+                    <dd class="sub-title">• Wearable Biosensing</dd>
+                    <dd class="sub-title">• Public Health in Digital Era</dd>
+                    <dd class="sub-title">• Institutional Wellness Program</dd>
+                    <dd class="sub-title">• Tech and Aging Society</dd>
+                    <dd class="sub-title">• Longevity & Health Tech</dd>
+                  </dl>
+                </li>
+              </ul>
+              <div class="theme-img" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROGRAMS -->
+        <section class="programs">
+          <div class="inner">
+            <div class="section-header">
+              <h3 class="h-1 section-title exo font-extra-bold">AI-BioX ConfEX <br> PROGRAMS</h3>
+              <p class="p-1 section-summary">
+                분야별 전문가 멘토링, 차세대 연구자의 포스터 세션, 스타트업 IR 피칭, 혁신 성과를 기리는 어워드까지—<br>
+                ‘AI-BioX ConfEX’ 프로그램에서 학술·산업·투자의 새로운 가치를 확인하세요.
+              </p>
+            </div>
+            <div class="section-content">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <a href="#">
+                    <div class="thumb"></div>
+                    <div class="text">
+                      <strong class="sub-title"># 멘토링 프로그램</strong>
+                      <p class="p-1">전문가와 함께하는 진로·연구·창업 멘토링</p>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#">
+                    <div class="thumb"></div>
+                    <div class="text">
+                      <strong class="sub-title"># 포스터 세션</strong>
+                      <p class="p-1">차세대 연구자 성과 발표와 아이디어 확산</p>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#">
+                    <div class="thumb"></div>
+                    <div class="text">
+                      <strong class="sub-title"># IR 피칭</strong>
+                      <p class="p-1">스타트업과 VC/AC가 만나는 혁신 비즈니스 무대</p>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#">
+                    <div class="thumb"></div>
+                    <div class="text">
+                      <strong class="sub-title"># 시상식</strong>
+                      <p class="p-1">우수 성과와 혁신 사례를 표창하는 공식 시상식</p>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#">
+                    <div class="thumb"></div>
+                    <div class="text">
+                      <strong class="sub-title"># 네트워킹 리셉션</strong>
+                      <p class="p-1">국내외 석학, 글로벌 기업 리더, 정책결정자 교류</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT / NEWSLETTER -->
+        <section class="contact-wrap">
+          <div class="inner">
+            <ul class="contact-box">
+              <li>
+                <div class="box-header">
+                  <h4 class="h-3">NEWSLETTER</h4>
+                  <p class="p-2">‘AI-BioX ConfEX’ 소식을 뉴스레터로 받아보세요</p>
+                </div>
+                <div class="box-content">
+                  <form onsubmit="event.preventDefault(); alert('구독 신청이 접수되었습니다.');">
+                    <div class="newsletter-form">
+                      <input name="email" type="email" class="p-2" placeholder="이메일을 기입하세요." required>
+                      <button type="submit" class="p-2">구독하기</button>
+                    </div>
+                  </form>
+                </div>
+              </li>
+              <li>
+                <div class="box-header">
+                  <h4 class="h-3">SUBSCRIBE US</h4>
+                  <p class="p-2">‘AI-BioX ConfEX’ SNS 채널을 팔로우해보세요</p>
+                </div>
+                <div class="box-content">
+                  <ul class="sns-list" style="display:flex;gap:10px">
+                    <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="box-header">
+                  <h4 class="h-3">CONTACT US</h4>
+                  <p class="p-2">‘AI-BioX ConfEX’ 사무국으로 문의하세요</p>
+                </div>
+                <div class="box-content">
+                  <ul class="contact-list" style="list-style:none;margin:0;padding:0">
+                    <li style="display:flex;align-items:center;gap:10px;margin:6px 0">
+                      <span aria-hidden="true">📞</span>
+                      <p><a class="p-2" href="tel:02-6956-6834">02-6956-6834</a></p>
+                    </li>
+                    <li style="display:flex;align-items:center;gap:10px;margin:6px 0">
+                      <span aria-hidden="true">✉️</span>
+                      <p><a class="p-2" href="mailto:abcdx@ecomice.com">abcdx@ecomice.com</a></p>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <div class="light" aria-hidden="true"></div>
+    </div>
+    <!-- //content -->
+
+    <!-- footer -->
+    <footer id="footer">
+      <div class="inner">
+        <ul class="footer-info">
+          <li>
+            <div class="img"><span>ECOMICE</span></div>
+            <div class="info-box">
+              <strong class="sub-title">에코마이스(운영사무국)</strong>
+              <table class="p-1">
+                <tbody>
+                <tr><th>Tel.</th><td><a href="tel:02-6956-6834">02-6956-6834</a></td></tr>
+                <tr><th>E-mail.</th><td><a href="mailto:abcdx@ecomice.com">abcdx@ecomice.com</a></td></tr>
+                <tr><th>web.</th><td><a href="https://www.ecomice.com" target="_blank" rel="noopener">www.ecomice.com</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>
+            <div class="img"><span>K-BioX</span></div>
+            <div class="info-box">
+              <strong class="sub-title">K-BioX 운영위원회</strong>
+              <table class="p-1">
+                <tbody>
+                <tr><th>Tel.</th><td><a href="tel:1-413-687-4171">1-413-687-4171</a></td></tr>
+                <tr><th>E-mail.</th><td><a href="mailto:globalkbiox@gmail.com">globalkbiox@gmail.com</a></td></tr>
+                <tr><th>web.</th><td><a href="https://www.kbiox.net" target="_blank" rel="noopener">www.kbiox.net</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>
+            <div class="img"><span>KODWA</span></div>
+            <div class="info-box">
+              <strong class="sub-title">한국디지털웰니스협회</strong>
+              <table class="p-1">
+                <tbody>
+                <tr><th>Tel.</th><td><a href="tel:02-497-2933">02-497-2933</a></td></tr>
+                <tr><th>E-mail.</th><td><a href="mailto:kodwa@kodwa.org">kobwa@kodwa.org</a></td></tr>
+                <tr><th>web.</th><td><a href="https://www.kodwa.org" target="_blank" rel="noopener">www.kodwa.org</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+        </ul>
+        <p class="copyright p-1">© 2025 ECOMICE. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- //footer -->
+  </div>
+</body>
+</html>
